@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Authentication micro-app - Login">
+  <title>Sign In</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="auth-container">
+    <div class="auth-card" id="authCard">
+      <div class="auth-header">
+        <h1 class="auth-title">Sign in</h1>
+        <p class="auth-subtitle">Use your account email and password.</p>
+      </div>
+
+      <form id="loginForm" class="auth-form" novalidate aria-label="Sign in form">
+        <div class="form-group">
+          <label for="email" class="form-label">Email</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            class="form-input"
+            autocomplete="email"
+            inputmode="email"
+            required
+            aria-describedby="email-error email-hint"
+            aria-invalid="false"
+            aria-required="true"
+          >
+          <span id="email-hint" class="form-hint" aria-live="polite"></span>
+          <span id="email-error" class="form-error" role="alert" aria-live="assertive"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="password" class="form-label">Password</label>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            class="form-input"
+            autocomplete="current-password"
+            inputmode="text"
+            required
+            aria-describedby="password-error password-hint"
+            aria-invalid="false"
+            aria-required="true"
+          >
+          <span id="password-hint" class="form-hint" aria-live="polite"></span>
+          <span id="password-error" class="form-error" role="alert" aria-live="assertive"></span>
+        </div>
+
+        <div class="form-actions">
+          <button
+            type="submit"
+            id="submitButton"
+            class="btn btn-primary"
+            aria-label="Sign in to your account"
+          >
+            <span class="btn-text">Sign in</span>
+            <span class="btn-loader" aria-hidden="true">Signing in…</span>
+          </button>
+          <div class="form-demo-hint">
+            <div>Demo credentials</div>
+            <div>Email: martian@evilmartians.com</div>
+            <div>Password: openfrontend</div>
+          </div>
+        </div>
+
+        <div id="formError" class="form-error-global" role="alert" aria-live="assertive"></div>
+      </form>
+
+      <div id="successPanel" class="success-panel" aria-live="polite" aria-atomic="true" hidden>
+        <div class="success-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M20 6L9 17L4 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h2 class="success-title">Welcome back!</h2>
+        <p class="success-message">You have successfully signed in.</p>
+      </div>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
